@@ -1,17 +1,15 @@
-import { ImageSource, Sound, Resource, Loader } from 'excalibur'
+import { ImageSource, Sound, Resource, Loader } from "excalibur";
 
 // voeg hier jouw eigen resources toe
 const Resources = {
-    Fish: new ImageSource('images/fish.png'),
-    Shark: new ImageSource('images/shark.png')
-}
+  Fish: new ImageSource("images/fish.png"),
+  Shark: new ImageSource("images/shark.png"),
+  water: new ImageSource("images/water.jpg"),
+};
 
-
-
-
-const ResourceLoader = new Loader()
+const ResourceLoader = new Loader();
 for (let res of Object.values(Resources)) {
-    ResourceLoader.addResource(res)
+  ResourceLoader.addResource(res);
 }
 
-export { Resources, ResourceLoader }
+export { Resources, ResourceLoader };
