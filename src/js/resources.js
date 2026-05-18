@@ -1,10 +1,12 @@
 import { ImageSource, Sound, Resource, Loader } from "excalibur";
+import { WaterBackground } from "./water-background";
 
 // voeg hier jouw eigen resources toe
 const Resources = {
   Fish: new ImageSource("images/fish.png"),
   Shark: new ImageSource("images/shark.png"),
-  water: new ImageSource("images/water.jpg"),
+  WaterBackground: new ImageSource("images/water.jpg"),
+  Bubble: new ImageSource("images/bubble.png"),
 };
 
 const ResourceLoader = new Loader();

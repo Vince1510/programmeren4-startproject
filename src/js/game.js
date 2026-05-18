@@ -1,6 +1,10 @@
 import "../css/style.css";
 import { Actor, Engine, Vector, DisplayMode, randomInRange } from "excalibur";
 import { Resources, ResourceLoader } from "./resources.js";
+import { Fish } from "./fishes/fish.js";
+import { Shark } from "./fishes/shark.js";
+import { Bubble } from "./bubble.js";
+import { WaterBackground } from "./water-background.js";
 
 export class Game extends Engine {
   constructor() {
@@ -15,37 +19,27 @@ export class Game extends Engine {
 
   startGame() {
     console.log("start de game!");
+    const water = new WaterBackground(this);
+
     for (let i = 0; i < 100; i++) {
-      const fish = new Actor();
-      fish.graphics.use(Resources.Fish.toSprite());
-      ((fish.pos = new Vector(randomInRange(0, 10) * 200, 300)),
-        (fish.vel = new Vector(100, 0)));
-      fish.events.on("exitviewport", (e) => this.fishLeft(e));
+      const fish = new Fish();
       this.add(fish);
-      fish.z = 1;
     }
 
-    const shark = new Actor();
-    shark.graphics.use(Resources.Shark.toSprite());
-    shark.pos = new Vector(500, 200);
-    shark.vel = new Vector(-100, 0);
-    shark.events.on("exitviewport", (e) => this.sharkLeft(e));
+    const shark = new Shark();
     this.add(shark);
-
-    const water = new Actor();
-    water.graphics.use(Resources.water.toSprite());
-    water.pos = new Vector(300, 200);
-    water.z = -1;
+    // const shark = new Actor();
+    // shark.graphics.use(Resources.Shark.toSprite());
+    // shark.pos = new Vector(500, 200);
+    // shark.vel = new Vector(-100, 0);
+    // shark.events.on("exitviewport", (e) => this.sharkLeft(e));
 
     this.add(water);
-  }
 
-  fishLeft(e) {
-    e.target.pos = new Vector(1350, 300);
-  }
-
-  sharkLeft(e) {
-    e.target.pos = new Vector(1350, 200);
+    for (let i = 0; i < 10; i++) {
+      const bubble = new Bubble();
+      this.add(bubble);
+    }
   }
 }
 
