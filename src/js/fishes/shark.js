@@ -1,15 +1,21 @@
-import { Actor, Vector, randomInRange } from "excalibur";
+// import { Actor, Vector, randomInRange } from "excalibur";
 import { Resources } from "../resources.js";
 import * as ex from "excalibur";
+import { Fish } from "./fish.js";
+import { Score } from "../score.js";
 
-export class Shark extends Actor {
-  constructor() {
+export class Shark extends ex.Actor {
+  scoreLabel;
+
+  constructor(scoreLabel) {
     super({
       width: 100,
       height: 50,
-      pos: new Vector(randomInRange(0, 1280), randomInRange(0, 720)),
-      vel: new Vector(randomInRange(-150, 150), 0),
+      pos: new ex.Vector(ex.randomInRange(0, 1280), ex.randomInRange(0, 720)),
+      vel: new ex.Vector(ex.randomInRange(-150, 150), 0),
     });
+
+    this.scoreLabel = scoreLabel;
   }
 
   sharkLeft(e) {
@@ -26,8 +32,9 @@ export class Shark extends Actor {
     this.events.on("exitviewport", (e) => this.sharkLeft(e));
 
     this.on("collisionstart", (e) => {
-      if (e.other instanceof Actor) {
-        e.other.kill();
+      if (e.other.owner instanceof Fish) {
+        e.other.owner.kill();
+        this.scoreLabel.addPoint();
       }
     });
   }

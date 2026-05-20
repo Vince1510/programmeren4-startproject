@@ -5,6 +5,7 @@ import { Fish } from "./fishes/fish.js";
 import { Shark } from "./fishes/shark.js";
 import { Bubble } from "./bubble.js";
 import { WaterBackground } from "./water-background.js";
+import { Score } from "./score.js";
 
 export class Game extends Engine {
   constructor() {
@@ -26,20 +27,18 @@ export class Game extends Engine {
       this.add(fish);
     }
 
-    const shark = new Shark();
-    this.add(shark);
-    // const shark = new Actor();
-    // shark.graphics.use(Resources.Shark.toSprite());
-    // shark.pos = new Vector(500, 200);
-    // shark.vel = new Vector(-100, 0);
-    // shark.events.on("exitviewport", (e) => this.sharkLeft(e));
-
     this.add(water);
 
     for (let i = 0; i < 10; i++) {
       const bubble = new Bubble();
       this.add(bubble);
     }
+
+    const scoreLabel = new Score();
+    this.add(scoreLabel);
+
+    const shark = new Shark(scoreLabel);
+    this.add(shark);
   }
 }
 
