@@ -8,7 +8,6 @@ export class WaterBackground extends Actor {
       x: engine.screen.width / 2,
       width: engine.screen.width,
       height: engine.screen.height,
-      // pos: new Vector(300, 200),
     });
   }
 

@@ -7,6 +7,7 @@ const Resources = {
   Shark: new ImageSource("images/shark.png"),
   WaterBackground: new ImageSource("images/water.jpg"),
   Bubble: new ImageSource("images/bubble.png"),
+  Mine: new ImageSource("images/mine.png"),
 };
 
 const ResourceLoader = new Loader();

@@ -18,4 +18,9 @@ export class Score extends Label {
     this.score++;
     this.text = "score:" + this.score;
   }
+
+  removePoint() {
+    this.score--;
+    this.text = "score:" + this.score;
+  }
 }

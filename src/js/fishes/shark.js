@@ -34,7 +34,14 @@ export class Shark extends ex.Actor {
     this.on("collisionstart", (e) => {
       if (e.other.owner instanceof Fish) {
         e.other.owner.kill();
-        this.scoreLabel.addPoint();
+        // Check if the fish had a mine and update the score accordingly
+        if (e.other.owner.hasMine) {
+          this.scoreLabel.removePoint();
+          console.log("punt -1");
+        } else {
+          this.scoreLabel.addPoint();
+          console.log("punt +1");
+        }
       }
     });
   }
